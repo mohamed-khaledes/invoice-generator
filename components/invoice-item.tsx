@@ -2,14 +2,14 @@ import { Trash2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
-import type { InvoiceItem as InvoiceItemType } from "../types/invoice";
+import type { InvoiceData, InvoiceItem as InvoiceItemType } from "../types/invoice";
 import { useInvoice } from "@/context/invoice-context";
 
 interface InvoiceItemProps {
   item: InvoiceItemType;
   index: number;
   canRemove: boolean;
-  invoice:any
+  invoice:InvoiceData
 }
 
 export default function InvoiceItem({

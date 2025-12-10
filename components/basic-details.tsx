@@ -33,13 +33,14 @@ export default function BasicDetails() {
         <div>
           <Label htmlFor="invoiceCurrency">Invoice currency</Label>
         <div className="flex flex-nowrap gap-2 my-2">
-        {currencyArr?.map((item:string)=>{
+        {currencyArr?.map((item:string,i:number)=>{
           return(
             <Button  
+            key={i}
             className="w-18"
             variant={invoice?.currency == item ?'default':'outline'}
             value={invoice.currency}
-            onClick={(e) => updateInvoice({ currency: item })}>{item}</Button>
+            onClick={() => updateInvoice({ currency: item })}>{item}</Button>
           )
         })}
         </div>  
