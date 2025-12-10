@@ -60,7 +60,7 @@ export default function InvoiceItem({
 
   return (
     <div className="grid grid-cols-12 gap-4 p-4 border rounded-lg">
-      <div className="col-span-5">
+      <div className="col-span-12 md:col-span-5">
         <Label>Description</Label>
         <Input
           placeholder="Item description"
@@ -68,7 +68,7 @@ export default function InvoiceItem({
           onChange={(e) => updateItem(index, "description", e.target.value)}
         />
       </div>
-      <div className="col-span-2">
+      <div className="col-span-12 md:col-span-2">
         <Label>Quantity</Label>
         <Input
           type="number"
@@ -78,7 +78,7 @@ export default function InvoiceItem({
           onBlur={handleQuantityBlur}
         />
       </div>
-      <div className="col-span-2">
+      <div className="col-span-12 md:col-span-2">
         <Label>Rate ({invoice.currency})</Label>
         <Input
           type="number"
@@ -89,13 +89,13 @@ export default function InvoiceItem({
           onBlur={handleRateBlur}
         />
       </div>
-      <div className="col-span-2">
+      <div className="col-span-12 md:col-span-2">
         <Label>Amount</Label>
         <div className="h-10 px-3 py-2 bg-gray-50 border rounded-md flex items-center">
           {invoice.currency}{typeof item.amount === "number" ? item.amount.toFixed(2) : "0.00"}
         </div>
       </div>
-      <div className="col-span-1 flex items-end">
+      <div className="col-span-12 md:col-span-1 flex items-end">
         <Button
           variant="outline"
           size="icon"

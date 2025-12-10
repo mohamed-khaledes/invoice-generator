@@ -23,9 +23,9 @@ export default function InvoicePreview({ onBack }: InvoicePreviewProps) {
   return (
     <div className="min-h-screen bg-gray-50 p-4">
       <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex justify-between items-center mb-6 flex-wrap">
           <h1 className="text-2xl font-bold">Invoice Preview</h1>
-          <div className="space-x-2">
+          <div className="space-x-2 flex my-3 md:my-0">
             <Button variant="outline" onClick={onBack}>
               Back to Edit
             </Button>
@@ -42,15 +42,15 @@ export default function InvoicePreview({ onBack }: InvoicePreviewProps) {
           </div>
         )} */}
 
-        <Card>
-          <CardContent className="p-8">
+        <Card >
+          <CardContent className="p-8 text-sm md:text-lg overflow-auto">
             {/* Invoice Header */}
-            <div className="flex justify-between items-start mb-8">
+            <div className="md:flex justify-between items-start mb-8">
               <div>
-                <h2 className="text-3xl font-bold mb-2">INVOICE</h2>
+                <h2 className="text-lg md:text-3xl font-bold mb-2">INVOICE</h2>
                 <p className="text-gray-600">#{invoice.invoiceNumber}</p>
               </div>
-              <div className="text-right">
+              <div className="md:text-right">
                 <p className="text-sm text-gray-600">
                   Date: {formatDate(invoice.date)}
                 </p>
@@ -58,17 +58,17 @@ export default function InvoicePreview({ onBack }: InvoicePreviewProps) {
             </div>
 
             {/* From/To */}
-            <div className="grid grid-cols-2 gap-8 mb-8">
+            <div className="grid md:grid-cols-2 gap-8 mb-8">
               <div>
                 <div className="flex flex-nowrap gap-1">
-                  <h3 className="font-semibold mb-2">From: </h3>
+                  <h3 className="font-semibold mb-2">Issued From: </h3>
                   <p className="font-medium">{invoice.fromName}</p>
                 </div>
                   <p className="text-gray-600">{invoice.fromEmail}</p>
               </div>
               <div>
                 <div className="flex flex-nowrap gap-1">
-                <h3 className="font-semibold mb-2">To: </h3>
+                <h3 className="font-semibold mb-2">Issued To: </h3>
                 <p className="font-medium">{invoice.toName}</p>
                 </div>
                 <p className="text-gray-600">{invoice.toEmail}</p>
@@ -122,7 +122,7 @@ export default function InvoicePreview({ onBack }: InvoicePreviewProps) {
                   </span>
                   <span>{invoice.currency}{invoice.taxAmount.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between font-bold text-lg border-t pt-2">
+                <div className="flex justify-between font-bold md:text-lg border-t pt-2">
                   <span>Total:</span>
                   <span>{invoice.currency}{invoice.total.toFixed(2)}</span>
                 </div>
